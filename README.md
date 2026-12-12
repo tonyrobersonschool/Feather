@@ -6,7 +6,7 @@ A responsive HTML desktop with username/password sign-in, limited local guest ac
 
 The GitHub Actions workflow at .github/workflows/static.yml publishes the Feather interface when changes reach main. In the repository's Settings → Pages, select GitHub Actions as the publishing source.
 
-The workflow publishes the desktop and setup guides only. Firebase Hosting serves the browser shell from a separate HTTPS origin, and the shared default WISP relay is `wss://anura.pro/`. See BROWSER_SETUP.md for limits and host setup.
+The workflow publishes the desktop and UV browser at `https://tonyrobersonschool.github.io/Feather/browser/`. The proxy shares Feather's origin; use guest mode and avoid private data while browsing. The shared default WISP relay is `wss://anura.pro/`. See BROWSER_SETUP.md for setup details.
 
 ## Firebase
 
