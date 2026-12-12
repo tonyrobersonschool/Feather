@@ -8,6 +8,8 @@ GitHub Pages serves static files; it does not provide the WebSocket proxy transp
 
 - [UV Static v2 source and deployment notes](https://github.com/rhenryw/UV-Static-2.0). Its UI needs a WISP transport that you operate or trust.
 - [Scramjet source](https://github.com/MercuryWorkshop/scramjet) and [Scramjet-App](https://github.com/MercuryWorkshop/Scramjet-App). Scramjet also requires a separately hosted browser interface and transport.
+
+This repository also contains a tabbed Ultraviolet browser shell in `browser-static/`. It is kept off the Feather Pages origin by the deployment workflow. You can host that folder on a separate HTTPS origin and enter its address in Browser settings; it still needs a compatible WISP transport. For the exact UV Static v2 project, use the upstream source above.
 Use HTTPS (or localhost on a different port during local development). Feather rejects a browser URL on the same site origin. The selected browser host and WISP operator can handle your browsing traffic, so use hosts you trust.
 
 ## Firebase setup
