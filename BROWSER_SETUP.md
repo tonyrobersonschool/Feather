@@ -1,16 +1,17 @@
 # Feather browser setup
 
-Feather's Browser app defaults to UV Static v2 and lets each account switch to Scramjet in Browser settings. The browser host must be a separate HTTPS site from Feather so visited pages cannot share the Feather Firebase origin. The app does not ship with a public proxy host preselected.
+Feather's Browser app defaults to its tabbed Ultraviolet shell, hosted at `https://featherproxy.web.app/`, and lets users switch to the Scramjet demo at `https://scramjet.mercurywork.shop/`. Both run on an origin separate from the GitHub Pages desktop. Browser settings let users change the host and shared WISP address.
 
 ## Host a browser engine
 
-GitHub Pages serves static files; it does not provide the WebSocket proxy transport. To browse, first deploy the selected engine's browser interface and its compatible WISP transport. Then open Browser → Browser settings, choose UV Static v2 or Scramjet, and enter that engine's HTTPS address. Feather stores a separate address for each engine on the current device/profile.
+The included Ultraviolet shell uses `wss://anura.pro/` by default. This is a public third-party relay, not operated by Feather; it may be slow or unavailable and can see destination metadata. The Scramjet demo also uses Anura. Feather passes the WISP address to compatible hosts; a self-hosted Scramjet app must be configured with the same address in its transport settings.
 
-- [UV Static v2 source and deployment notes](https://github.com/rhenryw/UV-Static-2.0). Its UI needs a WISP transport that you operate or trust.
+- [UV Static v2 source and deployment notes](https://github.com/rhenryw/UV-Static-2.0).
 - [Scramjet source](https://github.com/MercuryWorkshop/scramjet) and [Scramjet-App](https://github.com/MercuryWorkshop/Scramjet-App). Scramjet also requires a separately hosted browser interface and transport.
 
-This repository also contains a tabbed Ultraviolet browser shell in `browser-static/`. It is kept off the Feather Pages origin by the deployment workflow. You can host that folder on a separate HTTPS origin and enter its address in Browser settings; it still needs a compatible WISP transport. For the exact UV Static v2 project, use the upstream source above.
-Use HTTPS (or localhost on a different port during local development). Feather rejects a browser URL on the same site origin. The selected browser host and WISP operator can handle your browsing traffic, so use hosts you trust.
+Firebase Hosting serves `browser-static/` from the separate `featherproxy.web.app` origin. Deploy it with `firebase deploy --only hosting`. The Pages workflow does not publish these proxy files on the account site origin. Use HTTPS (or localhost on a different port during local development); Feather rejects a browser URL on the same origin as the desktop.
+
+Mercury's public WISP demo endpoint `wss://wisp.mercurywork.shop/` accepted a WebSocket connection during checks, but its operator says it is for demos/testing and asks sites not to use it publicly. Feather does not select it. The Anura relay is the shared default; you can replace it with a WISP server you trust. Avoid entering passwords or payment details into pages reached through a third-party relay.
 
 ## Firebase setup
 
