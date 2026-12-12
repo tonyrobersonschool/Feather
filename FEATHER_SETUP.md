@@ -22,4 +22,4 @@ The Pages workflow publishes only index.html and setup guides; it intentionally 
 
 ## Browser engines
 
-UV Static v2 is selected by default. Browser settings can switch to Scramjet and save a separate HTTPS browser site for each engine. Each browser runtime and WISP transport must be hosted separately; GitHub Pages only serves static files. See BROWSER_SETUP.md for setup details.
+The browser defaults to the tabbed Ultraviolet shell served from Firebase Hosting at `featherproxy.web.app`; settings can switch to the Scramjet demo. The included shell uses the public Anura WISP relay by default. Firebase Hosting keeps the browser origin separate from the GitHub Pages desktop. After Firebase Hosting is enabled, run `firebase deploy --only hosting`. See BROWSER_SETUP.md for relay details and privacy limits.
