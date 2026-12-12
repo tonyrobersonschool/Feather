@@ -1,0 +1,2 @@
+Epoxy Transport 2.1.28 is distributed under AGPL-3.0-only. Its build depends on Epoxy TLS 2.1.18-1; the matching license text is in EPoxy-TLS-AGPL.txt.
+Source: https://github.com/MercuryWorkshop/EpoxyTransport
