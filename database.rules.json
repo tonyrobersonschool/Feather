@@ -1,0 +1,229 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      ".read": "auth != null && auth.token.email === 'feather@accounts.feather.local'",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')",
+        ".write": "auth != null && (auth.token.email === 'feather@accounts.feather.local' || (!data.exists() && auth.uid === $uid && newData.child('uid').val() === auth.uid && root.child('usernameIndex').child(newData.child('username').val()).val() === auth.uid))",
+        ".validate": "newData.child('uid').val() === $uid && newData.child('username').isString() && newData.child('username').val().matches(/^[A-Za-z0-9_]{3,24}$/) && (!data.exists() ? (auth.token.email === 'feather@accounts.feather.local' || (newData.hasChildren(['displayName','createdAt','tosAcceptedAt','tosVersion']) && newData.child('tosAcceptedAt').isNumber() && newData.child('tosVersion').isNumber() && (!newData.child('schoolStatus').exists() || newData.child('schoolStatus').val() === 'none' || newData.child('schoolStatus').val() === 'pending') && !newData.child('banned').exists() && !newData.child('bannedUntil').exists() && !newData.child('moderation').exists() && ((!root.child('settings').child('termsOfService').child('version').exists() && newData.child('tosVersion').val() === 1) || (root.child('settings').child('termsOfService').child('version').exists() && newData.child('tosVersion').val() === root.child('settings').child('termsOfService').child('version').val())))) : (newData.child('uid').val() === data.child('uid').val() && (auth.token.email === 'feather@accounts.feather.local' || newData.child('username').val() === data.child('username').val())))",
+        "uid": { ".write": "auth != null && auth.token.email === 'feather@accounts.feather.local'", ".validate": "newData.val() === $uid" },
+        "username": { ".write": "auth != null && auth.token.email === 'feather@accounts.feather.local'", ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_]{3,24}$/)" },
+        "displayName": { ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')", ".validate": "newData.isString() && newData.val().length <= 60" },
+        "birthday": { ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')", ".validate": "newData.isString() && newData.val().length <= 20" },
+        "avatar": { ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')", ".validate": "newData.isString() && newData.val().length <= 400000" },
+        "bio": { ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')", ".validate": "newData.isString() && newData.val().length <= 500" },
+        "schoolId": { ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')", ".validate": "newData.isString() && newData.val().length <= 120" },
+        "schoolName": { ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')", ".validate": "newData.isString() && newData.val().length <= 160" },
+        "schoolStatus": { ".write": "auth != null && (auth.token.email === 'feather@accounts.feather.local' || (auth.uid === $uid && (newData.val() === 'none' || newData.val() === 'pending')))" },
+        "followers": { "$follower": { ".write": "auth != null && (auth.token.email === 'feather@accounts.feather.local' || auth.uid === $follower)" } },
+        "following": { "$followed": { ".write": "auth != null && (auth.token.email === 'feather@accounts.feather.local' || auth.uid === $uid)" } },
+        "banned": { ".write": "auth != null && auth.token.email === 'feather@accounts.feather.local'" },
+        "bannedUntil": { ".write": "auth != null && auth.token.email === 'feather@accounts.feather.local'" },
+        "moderation": { ".write": "auth != null && auth.token.email === 'feather@accounts.feather.local'" }
+      }
+    },
+    "publicProfiles": {
+      ".read": "auth != null && (auth.token.email === 'feather@accounts.feather.local' || (query.orderByChild === 'visible' && query.equalTo === true && query.limitToFirst <= 100))",
+      ".indexOn": ["visible"],
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local' || data.child('visible').val() === true)",
+        ".write": "auth != null && (auth.token.email === 'feather@accounts.feather.local' || (!data.exists() && auth.uid === $uid && newData.child('uid').val() === auth.uid))",
+        ".validate": "newData.hasChildren(['uid','username','displayName','visible','allowDMs']) && newData.child('uid').val() === $uid && newData.child('username').isString() && newData.child('visible').isBoolean() && newData.child('allowDMs').isBoolean() && (!newData.child('schoolStatus').exists() || newData.child('schoolStatus').val() === 'none' || newData.child('schoolStatus').val() === 'pending' || (auth.token.email === 'feather@accounts.feather.local' || root.child('users').child($uid).child('schoolStatus').val() === 'approved'))",
+        "uid": { ".write": "auth != null && auth.token.email === 'feather@accounts.feather.local'", ".validate": "newData.val() === $uid" },
+        "username": { ".write": "auth != null && auth.token.email === 'feather@accounts.feather.local'", ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_]{3,24}$/)" },
+        "displayName": { ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')", ".validate": "newData.isString() && newData.val().length <= 60" },
+        "birthday": { ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')", ".validate": "newData.isString() && newData.val().length <= 20" },
+        "avatar": { ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')", ".validate": "newData.isString() && newData.val().length <= 400000" },
+        "bio": { ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')", ".validate": "newData.isString() && newData.val().length <= 500" },
+        "visible": { ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')", ".validate": "newData.isBoolean()" },
+        "allowDMs": { ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')", ".validate": "newData.isBoolean()" },
+        "schoolId": { ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')" },
+        "schoolName": { ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')" },
+        "schoolStatus": { ".write": "auth != null && (auth.token.email === 'feather@accounts.feather.local' || (auth.uid === $uid && (newData.val() === 'none' || newData.val() === 'pending')))" },
+        "followers": { "$follower": { ".write": "auth != null && (auth.token.email === 'feather@accounts.feather.local' || auth.uid === $follower)" } },
+        "following": { "$followed": { ".write": "auth != null && (auth.token.email === 'feather@accounts.feather.local' || auth.uid === $uid)" } }
+      }
+    },
+    "private": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "myApps": {
+          ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')",
+          ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')"
+        }
+      }
+    },
+    "usernameIndex": {
+      ".read": "auth != null",
+      "$name": {
+        ".write": "auth != null && ((auth.token.email === 'feather@accounts.feather.local' && newData.exists() && newData.isString() && (!data.exists() || newData.val() === data.val())) || (!data.exists() && newData.val() === auth.uid && !root.child('users').child(auth.uid).exists()))",
+        ".validate": "newData.isString() && newData.val().length >= 1"
+      }
+    },
+    "usernameHistory": {
+      ".read": "auth != null && auth.token.email === 'feather@accounts.feather.local'",
+      "$name": {
+        ".write": "auth != null && ((auth.token.email === 'feather@accounts.feather.local' && newData.exists() && (!data.exists() || (newData.child('uid').val() === data.child('uid').val() && newData.child('username').val() === data.child('username').val()))) || (!data.exists() && newData.child('uid').val() === auth.uid && root.child('usernameIndex').child($name).val() === auth.uid))",
+        ".validate": "newData.hasChildren(['uid','username','createdAt']) && newData.child('uid').isString() && newData.child('username').isString()"
+      }
+    },
+    "presence": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email === 'feather@accounts.feather.local'",
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')",
+        ".validate": "newData.hasChildren(['state']) && newData.child('state').val().matches(/^(online|offline|away)$/)"
+      }
+    },
+    "communityInfo": {
+      ".read": "auth != null",
+      "$community": {
+        ".write": "auth != null && (auth.token.email === 'feather@accounts.feather.local' || (!data.exists() && ((newData.child('owner').val() === auth.uid && newData.child('members').child(auth.uid).val() === true) || ($community === 'lobby' && newData.child('owner').val() === 'system'))))",
+        ".validate": "newData.hasChildren(['name','description','createdAt','owner'])",
+        "members": {
+          "$member": {
+            ".write": "auth != null && auth.uid === $member && newData.val() === true"
+          }
+        }
+      }
+    },
+    "communityMessages": {
+      "$community": {
+        "messages": {
+          ".read": "auth != null && ($community === 'lobby' || root.child('communityInfo').child($community).child('members').child(auth.uid).val() === true)",
+          "$message": {
+            ".write": "auth != null && ($community === 'lobby' || root.child('communityInfo').child($community).child('members').child(auth.uid).val() === true) && ((!data.exists() && newData.child('uid').val() === auth.uid) || (data.exists() && data.child('uid').val() === auth.uid && (!newData.exists() || newData.child('uid').val() === auth.uid)))",
+            ".validate": "!newData.exists() || (newData.hasChildren(['uid','text','createdAt']) && newData.child('uid').val() === auth.uid && newData.child('text').isString())"
+          }
+        }
+      }
+    },
+    "dms": {
+      "$room": {
+        ".read": "auth != null && data.child('participants').child(auth.uid).val() === true",
+        "recipientId": {
+          ".write": "auth != null && !data.exists() && newData.isString() && newData.val() !== auth.uid && root.child('publicProfiles').child(newData.val()).child('allowDMs').val() === true"
+        },
+        "participants": {
+          ".read": "auth != null && data.child(auth.uid).val() === true",
+          ".write": "auth != null && !data.exists() && newData.child(auth.uid).val() === true && newData.child(root.child('dms').child($room).child('recipientId').val()).val() === true && newData.numChildren() === 2"
+        },
+        "messages": {
+          ".read": "auth != null && root.child('dms').child($room).child('participants').child(auth.uid).val() === true",
+          "$message": {
+            ".write": "auth != null && root.child('dms').child($room).child('participants').child(auth.uid).val() === true && ((!data.exists() && newData.child('uid').val() === auth.uid) || (data.exists() && data.child('uid').val() === auth.uid && (!newData.exists() || newData.child('uid').val() === auth.uid)))",
+            ".validate": "!newData.exists() || (newData.hasChildren(['uid','text','createdAt']) && newData.child('uid').val() === auth.uid && newData.child('text').isString())"
+          }
+        }
+      }
+    },
+    "reports": {
+      ".read": "auth != null && auth.token.email === 'feather@accounts.feather.local'",
+      "$report": {
+        ".write": "auth != null && (auth.token.email === 'feather@accounts.feather.local' || (!data.exists() && newData.child('reporterUid').val() === auth.uid && newData.child('status').val() === 'open'))",
+        ".validate": "newData.hasChildren(['type','reason','reporterUid','status','createdAt']) && (auth.token.email === 'feather@accounts.feather.local' || newData.child('reporterUid').val() === auth.uid)"
+      }
+    },
+    "stories": {
+      ".read": "auth != null",
+      "$story": {
+        ".write": "auth != null && (auth.token.email === 'feather@accounts.feather.local' || (!data.exists() && newData.child('uid').val() === auth.uid) || (data.exists() && data.child('uid').val() === auth.uid && (!newData.exists() || newData.child('uid').val() === auth.uid)))",
+        ".validate": "!newData.exists() || (newData.hasChildren(['uid','title','html','createdAt']) && newData.child('uid').val() === auth.uid && newData.child('title').isString() && newData.child('html').isString())"
+      }
+    },
+    "notifications": {
+      ".read": "auth != null && auth.token.email === 'feather@accounts.feather.local'",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')",
+        ".write": "auth != null && auth.token.email === 'feather@accounts.feather.local'",
+        "$notification": {
+          ".write": "auth != null && auth.token.email === 'feather@accounts.feather.local'",
+          "cleared": { ".write": "auth != null && auth.uid === $uid && newData.val() === true" }
+        }
+      }
+    },
+    "schoolRequests": {
+      ".read": "auth != null && auth.token.email === 'feather@accounts.feather.local'",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'feather@accounts.feather.local')",
+        ".write": "auth != null && (auth.token.email === 'feather@accounts.feather.local' || (auth.uid === $uid && (!data.exists() || data.child('status').val() === 'pending') && newData.child('uid').val() === auth.uid && newData.child('status').val() === 'pending'))",
+        ".validate": "newData.hasChildren(['uid','schoolId','schoolName','status']) && newData.child('uid').val() === $uid"
+      }
+    },
+    "schools": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email === 'feather@accounts.feather.local'"
+    },
+    "settings": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email === 'feather@accounts.feather.local'"
+    },
+    "directory": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email === 'feather@accounts.feather.local'"
+    },
+    "media": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email === 'feather@accounts.feather.local'"
+    },
+    "newsroom": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email === 'feather@accounts.feather.local'"
+    },
+    "appReviewQueue": {
+      ".read": "auth != null && auth.token.email === 'feather@accounts.feather.local'",
+      "$project": {
+        ".read": "auth != null && (auth.token.email === 'feather@accounts.feather.local' || data.child('owner').val() === auth.uid)",
+        ".write": "auth != null && (auth.token.email === 'feather@accounts.feather.local' || (newData.child('owner').val() === auth.uid && (newData.child('status').val() === 'pending' || newData.child('status').val() === 'taken-down') && (!data.exists() || data.child('owner').val() === auth.uid)))",
+        ".validate": "newData.hasChildren(['name','owner','ownerName','status']) && (auth.token.email === 'feather@accounts.feather.local' || newData.child('owner').val() === auth.uid)"
+      }
+    },
+    "appNameIndex": {
+      ".read": "auth != null",
+      "$appName": {
+        ".write": "auth != null && ((auth.token.email === 'feather@accounts.feather.local' && newData.exists() && (!data.exists() || (newData.child('uid').val() === data.child('uid').val() && newData.child('projectId').val() === data.child('projectId').val() && newData.child('name').val() === data.child('name').val()))) || (!data.exists() && newData.child('uid').val() === auth.uid && newData.child('projectId').isString() && newData.child('name').isString() && newData.child('name').val() === root.child('private').child(auth.uid).child('myApps').child(newData.child('projectId').val()).child('name').val()) || (data.exists() && data.child('uid').val() === auth.uid && data.child('status').val() !== 'deleted' && newData.child('uid').val() === auth.uid && newData.child('projectId').val() === data.child('projectId').val() && (!data.child('name').exists() || newData.child('name').val() === data.child('name').val())))",
+        ".validate": "newData.hasChildren(['uid','projectId','status']) && (!newData.child('name').exists() || newData.child('name').isString())"
+      }
+    },
+    "publishedApps": {
+      ".read": "auth != null && (auth.token.email === 'feather@accounts.feather.local' || (query.orderByChild === 'status' && query.equalTo === 'published' && query.limitToFirst <= 100))",
+      ".indexOn": ["status"],
+      "$app": {
+        ".read": "auth != null && (auth.token.email === 'feather@accounts.feather.local' || data.child('status').val() === 'published' || data.child('owner').val() === auth.uid)",
+        ".write": "auth != null && auth.token.email === 'feather@accounts.feather.local'",
+        "status": {
+          ".write": "auth != null && (auth.token.email === 'feather@accounts.feather.local' || (root.child('publishedApps').child($app).child('owner').val() === auth.uid && newData.val() === 'taken-down'))"
+        }
+      }
+    },
+    "meetRooms": {
+      "$code": {
+        ".read": "auth != null && $code.matches(/^[0-9]{6}$/) && (!data.exists() || auth.uid === data.child('hostUid').val() || auth.uid === data.child('joinerUid').val())",
+        ".write": "auth != null && !data.exists() && $code.matches(/^[0-9]{6}$/) && newData.child('hostUid').val() === auth.uid && newData.child('status').val() === 'waiting' && newData.child('expiresAt').val() > now",
+        ".validate": "newData.hasChildren(['hostUid','hostName','createdAt','expiresAt','status']) && newData.child('hostUid').isString() && newData.child('expiresAt').isNumber() && newData.child('status').val().matches(/^(waiting|joining|connected|ended)$/)",
+        "hostUid": { ".read": "auth != null && $code.matches(/^[0-9]{6}$/) && root.child('meetRooms').child($code).child('expiresAt').val() >= now && root.child('meetRooms').child($code).child('status').val().matches(/^(waiting|joining)$/)" },
+        "expiresAt": { ".read": "auth != null && $code.matches(/^[0-9]{6}$/) && root.child('meetRooms').child($code).child('expiresAt').val() >= now && root.child('meetRooms').child($code).child('status').val().matches(/^(waiting|joining)$/)" },
+        "status": { ".read": "auth != null && $code.matches(/^[0-9]{6}$/) && (root.child('meetRooms').child($code).child('hostUid').val() === auth.uid || root.child('meetRooms').child($code).child('joinerUid').val() === auth.uid || (root.child('meetRooms').child($code).child('status').val().matches(/^(waiting|joining)$/) && root.child('meetRooms').child($code).child('expiresAt').val() >= now))", ".write": "auth != null && (auth.uid === root.child('meetRooms').child($code).child('hostUid').val() || auth.uid === root.child('meetRooms').child($code).child('joinerUid').val()) && newData.val().matches(/^(waiting|joining|connected|ended)$/)" },
+        "joinerUid": {
+          ".read": "auth != null && $code.matches(/^[0-9]{6}$/) && root.child('meetRooms').child($code).child('expiresAt').val() >= now && root.child('meetRooms').child($code).child('status').val().matches(/^(waiting|joining)$/)",
+          ".write": "auth != null && !data.exists() && auth.uid !== root.child('meetRooms').child($code).child('hostUid').val() && newData.val() === auth.uid && root.child('meetRooms').child($code).child('expiresAt').val() >= now && root.child('meetRooms').child($code).child('status').val() === 'waiting'"
+        },
+        "endedAt": { ".write": "auth != null && (auth.uid === root.child('meetRooms').child($code).child('hostUid').val() || auth.uid === root.child('meetRooms').child($code).child('joinerUid').val())" },
+        "offer": { ".read": "auth != null && (auth.uid === root.child('meetRooms').child($code).child('hostUid').val() || auth.uid === root.child('meetRooms').child($code).child('joinerUid').val())", ".write": "auth != null && auth.uid === root.child('meetRooms').child($code).child('hostUid').val()" },
+        "answer": { ".read": "auth != null && (auth.uid === root.child('meetRooms').child($code).child('hostUid').val() || auth.uid === root.child('meetRooms').child($code).child('joinerUid').val())", ".write": "auth != null && auth.uid === root.child('meetRooms').child($code).child('joinerUid').val()" },
+        "candidates": {
+          "$role": {
+            "$candidate": {
+              ".read": "auth != null && (auth.uid === root.child('meetRooms').child($code).child('hostUid').val() || auth.uid === root.child('meetRooms').child($code).child('joinerUid').val())",
+              ".write": "auth != null && (($role === 'host' && auth.uid === root.child('meetRooms').child($code).child('hostUid').val()) || ($role === 'guest' && auth.uid === root.child('meetRooms').child($code).child('joinerUid').val()))"
+            }
+          }
+        }
+      }
+    }
+  }
+}
