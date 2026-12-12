@@ -18,8 +18,8 @@ Regular accounts are created with a username and password, with no email field. 
 
 ## GitHub Pages
 
-The Pages workflow publishes only index.html and setup guides; it intentionally leaves browser-static/ off the Feather origin. In GitHub repository Settings → Pages, select GitHub Actions as the publishing source. The local checkout must be connected to the intended GitHub Feather repository before a push can publish it.
+The Pages workflow publishes the desktop and browser app. UV Static v2 is at https://tonyrobersonschool.github.io/Feather/browser/. It shares Feather's origin, so proxied pages can access Feather browser storage; use guest mode and avoid private data while proxy browsing. In GitHub repository Settings → Pages, select GitHub Actions as the publishing source.
 
 ## Browser engines
 
-The browser defaults to the tabbed Ultraviolet shell served from Firebase Hosting at `featherproxy.web.app`; settings can switch to the Scramjet demo. The included shell uses the public Anura WISP relay by default. Firebase Hosting keeps the browser origin separate from the GitHub Pages desktop. After Firebase Hosting is enabled, run `firebase deploy --only hosting`. See BROWSER_SETUP.md for relay details and privacy limits.
+The browser defaults to the tabbed Ultraviolet shell at `https://tonyrobersonschool.github.io/Feather/browser/`; settings can switch to the Scramjet demo or another host. It uses the public Anura WISP relay by default. The UV proxy shares Feather's origin, so use guest mode and avoid private data. See BROWSER_SETUP.md for relay details and hosting information.
