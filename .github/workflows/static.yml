@@ -26,8 +26,9 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Prepare static site
         run: |
-          mkdir -p _site
+          mkdir -p _site/browser
           cp index.html BROWSER_SETUP.md FEATHER_SETUP.md README.md _site/
+          cp -R browser-static/. _site/browser/
           touch _site/.nojekyll
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
